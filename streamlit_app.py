@@ -228,7 +228,7 @@ def render_saved_run() -> None:
     brief = MarketBrief.model_validate(data["brief"])
     request = HiringRequest.model_validate(data["resolved_request"])
     postings = [JobPosting.model_validate(row) for row in data["postings"]]
-    st.caption("Saved demonstration · Live search requires model and Adzuna credentials.")
+    st.caption("Saved demonstration · These results come from a previous search.")
     if brief.questions_asked:
         with st.expander("View the clarification exchange"):
             for question, answer in zip(brief.questions_asked, brief.answers_received):
@@ -251,7 +251,11 @@ if "result" not in st.session_state:
     st.session_state.result = None
 
 settings = get_settings()
-if not getattr(settings, f"{settings.ai_provider}_api_key") and not settings.adzuna_app_id:
+view = st.radio(
+    "Workspace", ["New research", "Sample runs"], horizontal=True,
+    label_visibility="collapsed", key="workspace_view",
+)
+if view == "Sample runs":
     render_saved_run()
     st.stop()
 
@@ -266,19 +270,17 @@ with st.sidebar:
     st.write(f"AI provider: {settings.ai_provider.title()}")
     st.write(f"Model: {active_models[settings.ai_provider]}")
     st.write(f"Adzuna country code: {settings.adzuna_country}")
-    provider_keys = {
-        "openai": settings.openai_api_key,
-        "gemini": settings.gemini_api_key,
-        "grok": settings.grok_api_key,
-    }
-    if not provider_keys[settings.ai_provider]:
-        st.warning(f"Add the {settings.ai_provider.upper()} API key to the local .env file to run the agent.")
-    if not settings.adzuna_app_id or not settings.adzuna_app_key:
-        st.warning("Add Adzuna credentials to .env to retrieve real job postings.")
+live_ready = bool(
+    getattr(settings, f"{settings.ai_provider}_api_key")
+    and settings.adzuna_app_id and settings.adzuna_app_key
+)
 
 with st.form("hiring_request"):
     st.subheader("Build a hiring market brief")
-    st.caption("Start with the sample values, or edit them to explore another role and location.")
+    if live_ready:
+        st.caption("Enter a role and location. You’ll review the search plan before we fetch postings.")
+    else:
+        st.caption("Live search is not configured here. Explore the form or select Sample runs above to view two completed reports.")
     role = st.text_input("Role", value="Data Analyst")
     location = st.text_input("Location", value="Bangalore")
     country_code = st.text_input(
@@ -298,41 +300,38 @@ with st.form("hiring_request"):
     posted_within_days = col_b.number_input(
         "Posted within (days)", min_value=1, max_value=365, value=30
     )
-    submitted = st.form_submit_button("Start market research", type="primary")
+    submitted = st.form_submit_button("Start market research", type="primary", disabled=not live_ready)
 
-if submitted:
-    if not provider_keys[settings.ai_provider]:
-        st.error(f"{settings.ai_provider.upper()}_API_KEY is required. Add it to .env and restart the app.")
-    else:
-        st.session_state.thread_id = str(uuid.uuid4())
-        st.session_state.paused = None
-        st.session_state.result = None
-        request = HiringRequest(
-            role=role,
-            location=location,
-            country_code=country_code.strip().lower() or settings.adzuna_country,
-            seniority=seniority or None,
-            work_mode=(
-                {"Remote": "remote", "Hybrid": "hybrid", "On-site": "onsite"}.get(work_mode)
-            ),
-            currency=currency or None,
-            target_postings=int(target_postings),
-            posted_within_days=int(posted_within_days),
+if submitted and live_ready:
+    st.session_state.thread_id = str(uuid.uuid4())
+    st.session_state.paused = None
+    st.session_state.result = None
+    request = HiringRequest(
+        role=role,
+        location=location,
+        country_code=country_code.strip().lower() or settings.adzuna_country,
+        seniority=seniority or None,
+        work_mode=(
+            {"Remote": "remote", "Hybrid": "hybrid", "On-site": "onsite"}.get(work_mode)
+        ),
+        currency=currency or None,
+        target_postings=int(target_postings),
+        posted_within_days=int(posted_within_days),
+    )
+    save_preferred_currency(currency)
+    try:
+        result = run_with_progress(
+            get_graph(),
+            {"request": request.model_dump()},
+            {"configurable": {"thread_id": st.session_state.thread_id}},
         )
-        save_preferred_currency(currency)
-        try:
-            result = run_with_progress(
-                get_graph(),
-                {"request": request.model_dump()},
-                {"configurable": {"thread_id": st.session_state.thread_id}},
-            )
-            pending = interrupt_value(result)
-            if pending:
-                st.session_state.paused = pending
-            else:
-                st.session_state.result = result
-        except Exception:
-            st.error("Could not complete the run. Check provider credentials, quotas and availability.")
+        pending = interrupt_value(result)
+        if pending:
+            st.session_state.paused = pending
+        else:
+            st.session_state.result = result
+    except Exception:
+        st.error("Could not complete the run. Check provider credentials, quotas and availability.")
 
 if st.session_state.paused:
     pending = st.session_state.paused

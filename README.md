@@ -42,7 +42,7 @@ Choose a model available to your account that supports tool calls and structured
 
 ## Streamlit Community Cloud
 
-Select this repository, branch `main`, entry point `streamlit_app.py` and Python 3.12. The root `requirements.txt` installs the local package and dependencies. With no credentials the app opens both saved examples for interactive review and downloads. No provider calls are made in this mode.
+Select this repository, branch `main`, entry point `streamlit_app.py` and Python 3.12. The root `requirements.txt` installs the local package and dependencies. The app opens on **New research**. Live submission requires credentials. Select **Sample runs** to explore and download either completed report without provider calls.
 
 For live searches on a restricted deployment, use the app’s Secrets settings for the selected provider and Adzuna variables from `.env.example`. Use top-level TOML strings. Anyone who can run searches can consume the configured accounts’ quotas.
 

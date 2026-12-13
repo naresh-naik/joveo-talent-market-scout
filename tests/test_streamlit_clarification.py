@@ -44,6 +44,8 @@ def test_ambiguous_intake_pauses_and_resumes_from_ui(monkeypatch):
             )
 
     fake_graph = FakeGraph()
+    monkeypatch.setenv("ADZUNA_APP_ID", "offline-id")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "offline-key")
     monkeypatch.setattr("joveo_scout.graph.build_graph", lambda: fake_graph)
     app = AppTest.from_file(str(APP_PATH)).run(timeout=30)
     next(item for item in app.text_input if item.label == "Role").set_value("Engineer")
@@ -109,6 +111,8 @@ def test_search_plan_approval_pause_and_edit_flow_in_ui(monkeypatch):
             )
 
     fake_graph = FakeGraph()
+    monkeypatch.setenv("ADZUNA_APP_ID", "offline-id")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "offline-key")
     monkeypatch.setattr("joveo_scout.graph.build_graph", lambda: fake_graph)
     st.cache_resource.clear()
     app = AppTest.from_file(str(APP_PATH)).run(timeout=30)
