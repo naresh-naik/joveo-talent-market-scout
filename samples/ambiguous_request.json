@@ -1,0 +1,783 @@
+{
+  "request": {
+    "role": "Engineer",
+    "location": "Texas",
+    "seniority": null,
+    "work_mode": null,
+    "currency": null,
+    "country_code": "us",
+    "target_postings": 25,
+    "posted_within_days": 30
+  },
+  "resolved_request": {
+    "role": "Software Engineer",
+    "location": "Austin",
+    "seniority": null,
+    "work_mode": null,
+    "currency": null,
+    "country_code": "us",
+    "target_postings": 25,
+    "posted_within_days": 30
+  },
+  "questions_asked": [
+    "What kind of engineer do you mean (for example, software, civil, or mechanical)?",
+    "Should I treat Texas as the full region or a specific city?"
+  ],
+  "answers_received": {
+    "role": "Software Engineer",
+    "location": "Austin"
+  },
+  "brief": {
+    "summary": "The Austin-area search returned 40 matching Software Engineer postings, including 24 posted within 7 days. Pay-period data is insufficient for a market salary band, and advertised skill requirements span languages like C++, Java, and Python.",
+    "insights": [
+      {
+        "finding": "Matching postings show active demand led by employers such as Elastic, Procore, and Visa.",
+        "confidence": "Medium",
+        "evidence_consistency": "consistent",
+        "confidence_basis": "Medium: 40 valid cited postings; evidence was consistent; thresholds are High ≥50, Medium ≥20, and Low <20 or limited support.",
+        "postings_behind": 40,
+        "evidence": [
+          "5996272974",
+          "5996272946",
+          "5975947797",
+          "5996233668",
+          "5994422570",
+          "5996234281",
+          "5994772126",
+          "5988225894",
+          "5989975507",
+          "5993735106",
+          "5989978241",
+          "5991432036",
+          "5973283151",
+          "5993502432",
+          "5983861164",
+          "5983862005",
+          "5993502929",
+          "5983861431",
+          "5993502952",
+          "5993502930",
+          "5993502129",
+          "5993502878",
+          "5988076392",
+          "5998555187",
+          "5997015107",
+          "5993502328",
+          "5978026926",
+          "5981041105",
+          "5993502250",
+          "5995633171",
+          "5989786559",
+          "6000995570",
+          "5974777505",
+          "5999247465",
+          "5999249878",
+          "5989972318",
+          "5996890207",
+          "5995541984",
+          "5970066571",
+          "5993502319"
+        ],
+        "caveat": null
+      },
+      {
+        "finding": "Advertised skill mentions in matching postings are concentrated around C++, Java, and Python.",
+        "confidence": "Low",
+        "evidence_consistency": "consistent",
+        "confidence_basis": "Low: 10 valid cited postings; evidence was consistent; thresholds are High ≥50, Medium ≥20, and Low <20 or limited support.",
+        "postings_behind": 10,
+        "evidence": [
+          "5988076392",
+          "5989975507",
+          "5989978241",
+          "5993735106",
+          "5994422570",
+          "5989786559",
+          "5989972318",
+          "5996234281",
+          "5999247465",
+          "5981041105"
+        ],
+        "caveat": "Fewer than 20 cited postings support this finding; treat it as directional."
+      }
+    ],
+    "recommended_title": "Software Engineer",
+    "salary_band": "Insufficient comparable salary data (fewer than 5 postings in every currency/pay-period group)",
+    "salary_basis": "40 of 40 relevant postings include salary bounds (USD: 40). Adzuna marks 30 as predicted and 10 as not marked predicted; 2 have an explicit pay period (USD/hour n=1, USD/year n=1); salary statistics use per-posting listed midpoints and stay grouped by currency and period. No market band is reported because no currency/pay-period group reaches the minimum of 5 comparable postings.",
+    "top_skills": [
+      "C++",
+      "Java",
+      "Python",
+      "C",
+      "Linux",
+      "4G LTE",
+      "5G NR",
+      "dbt"
+    ],
+    "skill_evidence": [
+      {
+        "skill": "C++",
+        "postings_mentioning": 5,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 12.5,
+        "evidence": [
+          "5988076392",
+          "5989975507",
+          "5989978241",
+          "5993735106",
+          "5994422570"
+        ]
+      },
+      {
+        "skill": "Java",
+        "postings_mentioning": 4,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 10.0,
+        "evidence": [
+          "5989786559",
+          "5989972318",
+          "5996234281",
+          "5999247465"
+        ]
+      },
+      {
+        "skill": "Python",
+        "postings_mentioning": 4,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 10.0,
+        "evidence": [
+          "5981041105",
+          "5989975507",
+          "5989978241",
+          "5993735106"
+        ]
+      },
+      {
+        "skill": "C",
+        "postings_mentioning": 3,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 7.5,
+        "evidence": [
+          "5989975507",
+          "5989978241",
+          "5993735106"
+        ]
+      },
+      {
+        "skill": "Linux",
+        "postings_mentioning": 3,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 7.5,
+        "evidence": [
+          "5989978241",
+          "5993735106",
+          "5994422570"
+        ]
+      },
+      {
+        "skill": "4G LTE",
+        "postings_mentioning": 2,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 5.0,
+        "evidence": [
+          "5989975507",
+          "5993735106"
+        ]
+      },
+      {
+        "skill": "5G NR",
+        "postings_mentioning": 2,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 5.0,
+        "evidence": [
+          "5989975507",
+          "5993735106"
+        ]
+      },
+      {
+        "skill": "dbt",
+        "postings_mentioning": 2,
+        "postings_in_skill_analysis": 40,
+        "share_percent": 5.0,
+        "evidence": [
+          "5988225894",
+          "5996233668"
+        ]
+      }
+    ],
+    "skills_analyzed_postings": 40,
+    "employer_counts": [
+      {
+        "employer": "Elastic",
+        "postings": 9
+      },
+      {
+        "employer": "Procore",
+        "postings": 3
+      },
+      {
+        "employer": "Visa",
+        "postings": 3
+      },
+      {
+        "employer": "Charles Schwab",
+        "postings": 2
+      },
+      {
+        "employer": "dbt Labs",
+        "postings": 2
+      }
+    ],
+    "recency_as_of_utc_date": "2026-12-13",
+    "recency_counts": {
+      "within_7_days": 24,
+      "8_to_30_days": 16,
+      "older_than_30_days": 0,
+      "unknown_or_invalid": 0,
+      "future_dated": 0
+    },
+    "hiring_outlook": "Competitive",
+    "hiring_outlook_confidence": "Low",
+    "hiring_outlook_reason": "This required label is a low-confidence proxy based on 40 matching postings across 23 named employers; listings do not measure candidate supply, employer competition, or time-to-hire.",
+    "questions_asked": [
+      "What kind of engineer do you mean (for example, software, civil, or mechanical)?",
+      "Should I treat Texas as the full region or a specific city?"
+    ],
+    "answers_received": [
+      "Software Engineer",
+      "Austin"
+    ],
+    "postings_analysed": 40,
+    "assumptions": [
+      "Job postings measure advertised demand only and do not establish total labor market supply or time-to-hire."
+    ],
+    "limitations": [
+      "Salary analysis is limited by sparse explicit pay-period data, preventing the calculation of a robust market band.",
+      "Excluded 106 postings whose titles did not sufficiently match the requested role.",
+      "Excluded 106 retrieved listings whose titles did not match the requested role; all reported market counts use the matching listings only.",
+      "Hiring outlook is a low-confidence directional proxy; job postings do not measure candidate supply, employer competition, or time-to-hire."
+    ]
+  },
+  "postings": [
+    {
+      "posting_id": "5996272974",
+      "title": "Confluent - Staff Software Engineer - Infrastructure",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-09T12:05:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996272974",
+      "salary_min": 161000.0,
+      "salary_max": 299000.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5996272946",
+      "title": "Confluent Senior Software Engineer II, Secure Compute",
+      "company": "IBM",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-09T12:05:44Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996272946",
+      "salary_min": 131000.0,
+      "salary_max": 245000.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5975947797",
+      "title": "Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-23T03:56:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5975947797",
+      "salary_min": 120000.0,
+      "salary_max": 150000.0,
+      "salary_currency": "USD",
+      "salary_period": "year",
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5996233668",
+      "title": "Staff Software Engineer",
+      "company": "dbt Labs",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-09T11:10:59Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996233668",
+      "salary_min": 137461.94,
+      "salary_max": 137461.94,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5994422570",
+      "title": "Principal Software Engineer",
+      "company": "Jobot",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-08T05:28:05Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994422570",
+      "salary_min": 175000.0,
+      "salary_max": 225000.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5996234281",
+      "title": "Java Software Engineer",
+      "company": "Charles Schwab",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-09T11:11:24Z",
+      "source_url": "https://www.adzuna.com/land/ad/5996234281",
+      "salary_min": 147700.62,
+      "salary_max": 147700.62,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5994772126",
+      "title": "Senior Staff Software Engineer",
+      "company": "Housecall Pro",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-08T11:15:53Z",
+      "source_url": "https://www.adzuna.com/land/ad/5994772126",
+      "salary_min": 204903.08,
+      "salary_max": 204903.08,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5988225894",
+      "title": "Senior Software Engineer, Orchestration",
+      "company": "dbt Labs",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-03T11:05:44Z",
+      "source_url": "https://www.adzuna.com/land/ad/5988225894",
+      "salary_min": 98256.67,
+      "salary_max": 98256.67,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5989975507",
+      "title": "Wireless Software Engineer",
+      "company": "Congensys Corp.",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-04T15:16:59Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989975507",
+      "salary_min": 96039.34,
+      "salary_max": 96039.34,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993735106",
+      "title": "Wireless Software Engineer",
+      "company": "SIGNin Solutions Inc.",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T17:30:41Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993735106",
+      "salary_min": 102684.19,
+      "salary_max": 102684.19,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5989978241",
+      "title": "Wireless Software Engineer",
+      "company": "Rapsys Technologies",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-04T15:18:07Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989978241",
+      "salary_min": 133212.61,
+      "salary_max": 133212.61,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5991432036",
+      "title": "Principal Platform Software Engineer",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-05T13:17:11Z",
+      "source_url": "https://www.adzuna.com/land/ad/5991432036",
+      "salary_min": 195051.11,
+      "salary_max": 195051.11,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5973283151",
+      "title": "Senior Platform Software Engineer",
+      "company": "Oracle Corporation",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-11-20T18:03:15Z",
+      "source_url": "https://www.adzuna.com/land/ad/5973283151",
+      "salary_min": 128788.69,
+      "salary_max": 128788.69,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502432",
+      "title": "Principal Software Engineer - Search Infra",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:24Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502432",
+      "salary_min": 164913.6,
+      "salary_max": 164913.6,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5983861164",
+      "title": "Senior Principal Software Engineer, Ruby",
+      "company": "Procore",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-11-30T22:48:25Z",
+      "source_url": "https://www.adzuna.com/land/ad/5983861164",
+      "salary_min": 223762.23,
+      "salary_max": 223762.23,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5983862005",
+      "title": "Senior Software Engineer, AI Platform",
+      "company": "Procore",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-11-30T22:49:39Z",
+      "source_url": "https://www.adzuna.com/land/ad/5983862005",
+      "salary_min": 202331.12,
+      "salary_max": 202331.12,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502929",
+      "title": "Principal Software Engineer - Vector Search",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:40Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502929",
+      "salary_min": 126200.05,
+      "salary_max": 126200.05,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5983861431",
+      "title": "Principal Software Engineer - Infrastructure Platform",
+      "company": "Procore",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-11-30T22:48:48Z",
+      "source_url": "https://www.adzuna.com/land/ad/5983861431",
+      "salary_min": 222582.08,
+      "salary_max": 222582.08,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502952",
+      "title": "Senior Software Engineer - Performance Tuning",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:41Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502952",
+      "salary_min": 162679.22,
+      "salary_max": 162679.22,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502930",
+      "title": "Principal Software Engineer - Performance Tuning",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:40Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502930",
+      "salary_min": 193661.53,
+      "salary_max": 193661.53,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502129",
+      "title": "Principal Software Engineer - Storage Engine",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:08:42Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502129",
+      "salary_min": 176047.38,
+      "salary_max": 176047.38,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502878",
+      "title": "Senior Software Engineer - Vector Search",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:40Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502878",
+      "salary_min": 117713.63,
+      "salary_max": 117713.63,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5988076392",
+      "title": "C++ Software Engineer- Global Market Maker",
+      "company": "Oxford Knight",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-03T08:30:41Z",
+      "source_url": "https://www.adzuna.com/land/ad/5988076392",
+      "salary_min": 219693.31,
+      "salary_max": 219693.31,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5998555187",
+      "title": "Senior Integration Software Engineer",
+      "company": "Apex Systems",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-10T17:42:35Z",
+      "source_url": "https://www.adzuna.com/land/ad/5998555187",
+      "salary_min": 126806.4,
+      "salary_max": 126806.4,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5997015107",
+      "title": "Backend Software Engineer",
+      "company": "Self Financial",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-10T01:17:09Z",
+      "source_url": "https://www.adzuna.com/details/5997015107",
+      "salary_min": 155000.0,
+      "salary_max": 180000.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5993502328",
+      "title": "Senior Software Engineer - IAM - Control Plane - Platform",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:03Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502328",
+      "salary_min": 101979.78,
+      "salary_max": 101979.78,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5978026926",
+      "title": "Software Engineer, Backend - Device Analytics",
+      "company": "Base Power Company",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-25T02:23:47Z",
+      "source_url": "https://www.adzuna.com/details/5978026926",
+      "salary_min": 154443.28,
+      "salary_max": 154443.28,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5981041105",
+      "title": "Staff Software Engineer, Backend Python",
+      "company": "PayPal",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-27T14:19:55Z",
+      "source_url": "https://www.adzuna.com/details/5981041105",
+      "salary_min": 136514.66,
+      "salary_max": 136514.66,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502250",
+      "title": "Senior Software Engineer - Serverless - Platform Control Plane",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:01Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502250",
+      "salary_min": 105850.22,
+      "salary_max": 105850.22,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5995633171",
+      "title": "Sr. Software Engineer",
+      "company": "Care.com",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-09T01:31:33Z",
+      "source_url": "https://www.adzuna.com/details/5995633171",
+      "salary_min": 134734.81,
+      "salary_max": 134734.81,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5989786559",
+      "title": "Senior Lead Software Engineer - Java/Backend",
+      "company": "Charles Schwab",
+      "location": "Tarrytown, Travis County",
+      "posted_at": "2026-12-04T11:40:21Z",
+      "source_url": "https://www.adzuna.com/details/5989786559",
+      "salary_min": 186905.98,
+      "salary_max": 186905.98,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "6000995570",
+      "title": "Staff Software Engineer",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-12T05:27:52Z",
+      "source_url": "https://www.adzuna.com/details/6000995570",
+      "salary_min": 134500.0,
+      "salary_max": 214700.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5974777505",
+      "title": "Software Engineer 3",
+      "company": "Truecar",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-22T01:51:25Z",
+      "source_url": "https://www.adzuna.com/details/5974777505",
+      "salary_min": 106000.0,
+      "salary_max": 141000.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5999247465",
+      "title": "Staff Software Engineer Java/Backend/AI/Dispute Platform",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-11T03:19:27Z",
+      "source_url": "https://www.adzuna.com/details/5999247465",
+      "salary_min": 133300.0,
+      "salary_max": 213400.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5999249878",
+      "title": "Software Engineer - Sr. Consultant level",
+      "company": "Visa",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-11T03:19:53Z",
+      "source_url": "https://www.adzuna.com/details/5999249878",
+      "salary_min": 152200.0,
+      "salary_max": 243700.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5989972318",
+      "title": "Full Stack Software Engineer - AI @ Austin, TX",
+      "company": "VBEST Software Inc",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-04T15:15:45Z",
+      "source_url": "https://www.adzuna.com/land/ad/5989972318",
+      "salary_min": 104948.49,
+      "salary_max": 104948.49,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5996890207",
+      "title": "Full-Stack Software Engineer",
+      "company": "Shree Narayani Networking Solutions Pvt Ltd",
+      "location": "Dessau, Travis County",
+      "posted_at": "2026-12-09T23:14:02Z",
+      "source_url": "https://www.adzuna.com/details/5996890207",
+      "salary_min": 176156.53,
+      "salary_max": 176156.53,
+      "salary_currency": "USD",
+      "salary_period": "hour",
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5995541984",
+      "title": "Full-Stack Software Engineer",
+      "company": "True Talent Solutions Partners",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-12-09T00:37:07Z",
+      "source_url": "https://www.adzuna.com/details/5995541984",
+      "salary_min": 130000.0,
+      "salary_max": 200000.0,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": false
+    },
+    {
+      "posting_id": "5970066571",
+      "title": "Full-Stack Software Engineer",
+      "company": "TerraFirma",
+      "location": "Austin, Travis County",
+      "posted_at": "2026-11-18T03:51:00Z",
+      "source_url": "https://www.adzuna.com/details/5970066571",
+      "salary_min": 157097.14,
+      "salary_max": 157097.14,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    },
+    {
+      "posting_id": "5993502319",
+      "title": "Principal Software Engineer I - CI/CD - Platform Engineering Productivity",
+      "company": "Elastic",
+      "location": "Bee Cave, Travis County",
+      "posted_at": "2026-12-07T11:09:02Z",
+      "source_url": "https://www.adzuna.com/land/ad/5993502319",
+      "salary_min": 189373.38,
+      "salary_max": 189373.38,
+      "salary_currency": "USD",
+      "salary_period": null,
+      "salary_is_estimated": true
+    }
+  ]
+}
