@@ -1,2 +1,2 @@
-# Install the local package and its dependencies from pyproject.toml.
-.
+# Keep the package in sync with the deployed checkout, including provider adapters.
+-e .

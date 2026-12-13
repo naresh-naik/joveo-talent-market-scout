@@ -394,7 +394,7 @@ def test_analysis_batches_more_than_two_hundred_postings(monkeypatch):
             )
 
     fake_model = FakeModel()
-    monkeypatch.setattr("joveo_scout.graph._model", lambda: fake_model)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: fake_model)
     builder = StateGraph(ScoutState)
     builder.add_node("prepare", analyse_market)
     builder.add_node("analyse_skill_batch", analyse_skill_batch)
@@ -426,7 +426,7 @@ def test_invalid_search_plan_uses_request_fallback(monkeypatch):
         def invoke(self, messages):
             return {"title_variants": [], "location_query": ""}
 
-    monkeypatch.setattr("joveo_scout.graph._model", FakeModel)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: FakeModel())
     result = plan_search({"request": HiringRequest(role="Analyst", location="Pune")})
 
     assert result["search_plan"].title_variants == ["Analyst"]
@@ -442,7 +442,7 @@ def test_invalid_skill_batch_is_skipped_with_warning(monkeypatch):
         def invoke(self, messages):
             return {"postings": [{"posting_id": "unknown", "skills": ["SQL"]}]}
 
-    monkeypatch.setattr("joveo_scout.graph._model", FakeModel)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: FakeModel())
     batch_result = analyse_skill_batch({
         "skill_batch": [{"posting_id": "known", "title": "Analyst", "description": ""}],
         "batch_index": 0,
@@ -464,7 +464,7 @@ def test_skill_batch_missing_a_posting_is_rejected(monkeypatch):
         def invoke(self, messages):
             return SkillBatch(postings=[])
 
-    monkeypatch.setattr("joveo_scout.graph._model", FakeModel)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: FakeModel())
     result = analyse_skill_batch({
         "skill_batch": [
             {"posting_id": "one", "title": "Analyst", "description": "SQL"},
@@ -513,7 +513,7 @@ def test_brief_caps_confidence_to_cited_sample_and_withholds_salary(monkeypatch)
         def invoke(self, messages):
             return model_brief
 
-    monkeypatch.setattr("joveo_scout.graph._model", FakeModel)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: FakeModel())
     result = write_brief(
         {
             "request": HiringRequest(role="Analyst", location="Bangalore"),
@@ -562,7 +562,7 @@ def test_brief_uses_computed_skill_counts_links_evidence_and_withholds_small_sal
         def invoke(self, messages):
             return generated
 
-    monkeypatch.setattr("joveo_scout.graph._model", FakeModel)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: FakeModel())
     salary = _salary_coverage(postings, "in")
     result = write_brief({
         "request": HiringRequest(role="Data Analyst", location="Bangalore", target_postings=2),
@@ -604,7 +604,7 @@ def test_invalid_brief_response_produces_conservative_fallback(monkeypatch):
         def invoke(self, messages):
             return {"summary": "incomplete"}
 
-    monkeypatch.setattr("joveo_scout.graph._model", FakeModel)
+    monkeypatch.setattr("joveo_scout.providers.create_model", lambda *_: FakeModel())
     posting = JobPosting(
         posting_id="abc",
         title="Analyst",

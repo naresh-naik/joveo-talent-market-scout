@@ -10,6 +10,7 @@ from langgraph.types import Command
 from joveo_scout.config import get_settings
 from joveo_scout.graph import _salary_coverage, build_graph
 from joveo_scout.preferences import load_preferred_currency, save_preferred_currency
+from joveo_scout.providers import NAMES, provider_order
 from joveo_scout.schemas import HiringRequest, JobPosting, MarketBrief
 from joveo_scout.snapshot import render_recruiter_snapshot
 
@@ -180,6 +181,8 @@ def run_with_progress(graph, input_value: dict, config: dict) -> dict:
                 label = labels.get(node, "Continuing the research workflow")
                 progress.update(label=label, state="running")
                 st.write(f"✓ {label}")
+                if isinstance(output, dict) and output.get("active_provider") in NAMES:
+                    st.caption(f"Model provider · {NAMES[output['active_provider']]}")
                 if node == "plan_search" and output.get("search_plan"):
                     plan = output["search_plan"]
                     st.caption(
@@ -260,20 +263,18 @@ if view == "Sample runs":
     st.stop()
 
 preferred_currency = load_preferred_currency() or "INR"
+providers = provider_order(settings)
 with st.sidebar:
     st.header("Configuration")
-    active_models = {
-        "openai": settings.openai_model,
-        "gemini": settings.gemini_model,
-        "grok": settings.grok_model,
-    }
-    st.write(f"AI provider: {settings.ai_provider.title()}")
-    st.write(f"Model: {active_models[settings.ai_provider]}")
+    if providers:
+        st.write(f"Primary provider: {NAMES[providers[0]]}")
+        st.write(f"Model: {getattr(settings, providers[0] + '_model')}")
+        if len(providers) > 1:
+            st.caption("Backup order · " + " → ".join(NAMES[name] for name in providers[1:]))
+    else:
+        st.caption("Live research requires a configured model provider.")
     st.write(f"Adzuna country code: {settings.adzuna_country}")
-live_ready = bool(
-    getattr(settings, f"{settings.ai_provider}_api_key")
-    and settings.adzuna_app_id and settings.adzuna_app_key
-)
+live_ready = bool(providers and settings.adzuna_app_id and settings.adzuna_app_key)
 
 with st.form("hiring_request"):
     st.subheader("Build a hiring market brief")

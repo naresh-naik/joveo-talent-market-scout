@@ -22,9 +22,9 @@ class Settings:
 
 def get_settings() -> Settings:
     load_dotenv()
-    provider = os.getenv("AI_PROVIDER", "openai").strip().lower()
+    provider = os.getenv("AI_PROVIDER", "gemini").strip().lower()
     if provider not in {"openai", "gemini", "grok"}:
-        provider = "openai"
+        provider = "gemini"
     return Settings(
         ai_provider=provider,
         openai_api_key=os.getenv("OPENAI_API_KEY"),

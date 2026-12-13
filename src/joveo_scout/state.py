@@ -15,6 +15,9 @@ class ScoutState(MessagesState, total=False):
     asked_questions: list[str]
     received_answers: list[str]
     clarification_rounds: int
+    active_provider: str | None
+    search_degraded: bool
+    compact_search: bool
     search_plan: SearchPlan
     postings: list[JobPosting]
     skill_batches: list[list[dict[str, str]]]

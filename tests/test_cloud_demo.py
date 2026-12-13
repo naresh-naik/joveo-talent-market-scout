@@ -34,3 +34,13 @@ def test_live_homepage_also_offers_samples(monkeypatch):
     assert not next(b for b in app.button if b.label == "Start market research").disabled
     app.radio[0].set_value("Sample runs").run(timeout=30)
     assert not app.exception and len(app.tabs) == 3
+
+
+def test_backup_key_enables_research_when_primary_is_missing(monkeypatch):
+    monkeypatch.setenv("AI_PROVIDER", "gemini")
+    monkeypatch.setenv("ADZUNA_APP_ID", "offline-id")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "offline-key")
+    app = AppTest.from_file(str(Path(__file__).parents[1] / "streamlit_app.py")).run(timeout=30)
+    assert not app.exception
+    assert not next(b for b in app.button if b.label == "Start market research").disabled
+    assert any("Primary provider: OpenAI" in x.value for x in app.sidebar.markdown)

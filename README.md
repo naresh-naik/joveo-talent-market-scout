@@ -30,7 +30,7 @@ cp .env.example .env
 
 On Windows, create the environment with `py -3.12 -m venv .venv`, activate it with `.\.venv\Scripts\Activate.ps1` and use `Copy-Item .env.example .env` in PowerShell.
 
-Open the local `.env` file. Set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` using an [Adzuna developer account](https://developer.adzuna.com/). Choose **one** model provider and supply its key. Keep the other keys empty.
+Open the local `.env` file. Set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` using an [Adzuna developer account](https://developer.adzuna.com/). Set `AI_PROVIDER` to the preferred provider and supply at least one model key. Leave unwanted providers blank.
 
 | AI_PROVIDER | Required key | Model setting |
 | --- | --- | --- |
@@ -40,11 +40,19 @@ Open the local `.env` file. Set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` using an [A
 
 Choose a model available to your account that supports tool calls and structured output. The live workflow calls external services and can consume credits. Keep credentials in your local environment. Never commit `.env`.
 
+## Automatic model failover
+
+Scout defaults to **Gemini → OpenAI → Grok**. An explicit `AI_PROVIDER` moves that provider to the front. Missing keys are skipped. Only configure providers allowed to process your hiring requests and posting data. Each service can charge for requests. A configured key does not guarantee available credit.
+
+Planning, tool selection, skill extraction and brief writing each try the configured models in turn on errors or invalid responses. Each attempt uses a 60-second request timeout. The next step starts with the provider that recovered the run. A new request starts with the configured primary. The workflow keeps its thread, approved plan and collected evidence.
+
+If all models fail, Scout offers the original request for approval. If search decisions fail, it uses the first approved query once or retains the listings already fetched. Failed skill batches are excluded and the brief can fall back to the available evidence. Adzuna is the sole jobs source, so switching language models cannot restore an unavailable jobs API.
+
 ## Streamlit Community Cloud
 
 Select this repository, branch `main`, entry point `streamlit_app.py` and Python 3.12. The root `requirements.txt` installs the local package and dependencies. The app opens on **New research**. Live submission requires credentials. Select **Sample runs** to explore and download either completed report without provider calls.
 
-For live searches on a restricted deployment, use the app’s Secrets settings for the selected provider and Adzuna variables from `.env.example`. Use top-level TOML strings. Anyone who can run searches can consume the configured accounts’ quotas.
+For live searches on a restricted deployment, use the app’s Secrets settings for the primary, any backup providers and Adzuna variables from `.env.example`. Use top-level TOML strings. Anyone who can run searches can consume the configured accounts’ quotas.
 
 ## Run a search
 
@@ -68,7 +76,7 @@ The graph assesses the request, pauses if necessary, then generates a search pla
 - Posting descriptions can be truncated. Skill extraction can miss requirements or separate synonyms. Confidence depends on the number and consistency of cited postings. Fewer than 20 citations caps confidence at Low, and fewer than 50 caps it at Medium.
 - A pay benchmark requires at least five postings with the same currency and explicit pay period. Figures use listed midpoints or the sole available bound and may include predicted pay. Verify compensation with employers.
 - Provider errors, rate limits or incomplete responses can leave partial results. Check warnings, evidence counts and run notes before making decisions.
-- This is a single-user local app. Checkpoints and preferences live in memory and reset on restart. Search terms go to Adzuna. The chosen model provider processes the hiring request and posting data.
+- This is a single-user local app. Checkpoints and preferences live in memory and reset on restart. Search terms go to Adzuna. Configured model providers may process the hiring request and posting data during failover.
 
 ## Run the tests
 
