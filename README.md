@@ -2,6 +2,8 @@
 
 Talent Market Scout turns a hiring request into a recruiter snapshot, a market brief and a table of linked job postings. It uses Streamlit for the interface, LangGraph for orchestration, a LangChain tool for Adzuna search and Pydantic for structured outputs.
 
+[Read the one-page design notes](docs/architecture_and_limitations.md) for the graph, human review, failure modes and next steps.
+
 ## Explore two completed runs
 
 You can review the saved results without credentials. Each Markdown brief includes run notes and source links. Each JSON file includes the initial and resolved requests, questions, answers, structured brief and posting records.
