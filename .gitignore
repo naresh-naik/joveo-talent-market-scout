@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+!.env.example
+*.egg-info/
+.streamlit/secrets.toml
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.log
+
+# Local rehearsal material and test artifacts
+test_runs/
+docs/demo_walkthrough.md
