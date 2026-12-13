@@ -197,6 +197,8 @@ def assess_request(state: ScoutState) -> dict[str, Any]:
         "search_attempt": 0,
         "search_tool_calls": 0,
         "clarification_rounds": 0,
+        "asked_questions": [],
+        "received_answers": [],
         "postings": [],
     }
 
@@ -213,7 +215,17 @@ def clarify_request(state: ScoutState) -> dict[str, Any]:
             "request": state["request"].model_dump(),
         }
     )
-    return {"clarification_answers": answers}
+    # Keep the completed exchange separate from the next round of pending questions.
+    questions = state["clarification_questions"]
+    replies = []
+    for question in questions:
+        field = "role" if question.startswith(("What job role", "What kind of")) else "location"
+        replies.append(str(answers.get(field) or "").strip())
+    return {
+        "clarification_answers": answers,
+        "asked_questions": [*state.get("asked_questions", []), *questions],
+        "received_answers": [*state.get("received_answers", []), *replies],
+    }
 
 
 def apply_clarification(state: ScoutState) -> dict[str, Any]:
@@ -581,7 +593,7 @@ def finalize_market_analysis(state: ScoutState) -> dict[str, Any]:
             for skill in row["skills"]:
                 key = skill.strip().casefold()
                 if key:
-                    skills.add(aliases.get(key, skill.strip()))
+                    skills.add(aliases.setdefault(key, skill.strip()))
             per_posting[row["posting_id"]] = skills
     counts: dict[str, int] = {}
     for skills in per_posting.values():
@@ -624,8 +636,8 @@ def write_brief(state: ScoutState) -> dict[str, Any]:
             }
             for p in postings[:100]
         ],
-        "questions_asked": state.get("clarification_questions", []),
-        "answers_received": list(state.get("clarification_answers", {}).values()),
+        "questions_asked": state.get("asked_questions", []),
+        "answers_received": state.get("received_answers", []),
         "warnings": state.get("warnings", []),
     }
     warnings = list(state.get("warnings", []))
@@ -801,6 +813,8 @@ def write_brief(state: ScoutState) -> dict[str, Any]:
     brief = brief.model_copy(
         update={
             "insights": capped_insights,
+            "questions_asked": prompt["questions_asked"],
+            "answers_received": prompt["answers_received"],
             "postings_analysed": posting_count,
             "salary_band": _salary_band(analysis.get("salary", {})),
             "salary_basis": (

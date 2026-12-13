@@ -12,6 +12,8 @@ class ScoutState(MessagesState, total=False):
     request: HiringRequest
     clarification_questions: list[str]
     clarification_answers: dict[str, str]
+    asked_questions: list[str]
+    received_answers: list[str]
     clarification_rounds: int
     search_plan: SearchPlan
     postings: list[JobPosting]
