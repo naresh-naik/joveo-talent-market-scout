@@ -40,6 +40,12 @@ Open the local `.env` file. Set `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` using an [A
 
 Choose a model available to your account that supports tool calls and structured output. The live workflow calls external services and can consume credits. Keep credentials in your local environment. Never commit `.env`.
 
+## Streamlit Community Cloud
+
+Select this repository, branch `main`, entry point `streamlit_app.py` and Python 3.12. The root `requirements.txt` installs the local package and dependencies. With no credentials the app opens both saved examples for interactive review and downloads. No provider calls are made in this mode.
+
+For live searches on a restricted deployment, use the app’s Secrets settings for the selected provider and Adzuna variables from `.env.example`. Use top-level TOML strings. Anyone who can run searches can consume the configured accounts’ quotas.
+
 ## Run a search
 
 ```sh

@@ -2,14 +2,15 @@ from __future__ import annotations
 
 import json
 import uuid
+from pathlib import Path
 
 import streamlit as st
 from langgraph.types import Command
 
 from joveo_scout.config import get_settings
-from joveo_scout.graph import build_graph
+from joveo_scout.graph import _salary_coverage, build_graph
 from joveo_scout.preferences import load_preferred_currency, save_preferred_currency
-from joveo_scout.schemas import HiringRequest
+from joveo_scout.schemas import HiringRequest, JobPosting, MarketBrief
 from joveo_scout.snapshot import render_recruiter_snapshot
 
 
@@ -49,7 +50,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.caption(
-    "Live job data from Adzuna · AI-assisted analysis with source-linked evidence"
+    "Adzuna job data · AI-assisted analysis with source-linked evidence"
 )
 
 
@@ -215,6 +216,33 @@ def run_with_progress(graph, input_value: dict, config: dict) -> dict:
     return result
 
 
+def render_saved_run() -> None:
+    """Let reviewers explore a real report without access to provider credentials."""
+    samples = {
+        "Data Analyst · Bangalore": "clear_request",
+        "Engineer · Texas → Software Engineer · Austin": "ambiguous_request",
+    }
+    choice = st.radio("Explore a saved run", list(samples), horizontal=True)
+    path = Path(__file__).parent / "samples" / samples[choice]
+    data = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+    brief = MarketBrief.model_validate(data["brief"])
+    request = HiringRequest.model_validate(data["resolved_request"])
+    postings = [JobPosting.model_validate(row) for row in data["postings"]]
+    st.caption("Saved demonstration · Live search requires model and Adzuna credentials.")
+    if brief.questions_asked:
+        with st.expander("View the clarification exchange"):
+            for question, answer in zip(brief.questions_asked, brief.answers_received):
+                st.write(question)
+                st.write(f"**Answer** · {answer}")
+    render_result({
+        "request": request,
+        "brief": brief,
+        "posting_sources": data["postings"],
+        "output_markdown": path.with_suffix(".md").read_text(encoding="utf-8"),
+        "analysis": {"salary": _salary_coverage(postings, request.country_code)},
+    })
+
+
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = None
 if "paused" not in st.session_state:
@@ -223,6 +251,10 @@ if "result" not in st.session_state:
     st.session_state.result = None
 
 settings = get_settings()
+if not getattr(settings, f"{settings.ai_provider}_api_key") and not settings.adzuna_app_id:
+    render_saved_run()
+    st.stop()
+
 preferred_currency = load_preferred_currency() or "INR"
 with st.sidebar:
     st.header("Configuration")
@@ -299,8 +331,8 @@ if submitted:
                 st.session_state.paused = pending
             else:
                 st.session_state.result = result
-        except Exception as exc:
-            st.error(f"Could not complete the run: {exc}")
+        except Exception:
+            st.error("Could not complete the run. Check provider credentials, quotas and availability.")
 
 if st.session_state.paused:
     pending = st.session_state.paused
@@ -345,8 +377,8 @@ if st.session_state.paused:
                 st.session_state.paused = None
                 st.session_state.result = result
             st.rerun()
-        except Exception as exc:
-            st.error(f"Could not resume the run: {exc}")
+        except Exception:
+            st.error("Could not resume the run. Check provider access and try again.")
 
 if st.session_state.result:
     render_result(st.session_state.result)
