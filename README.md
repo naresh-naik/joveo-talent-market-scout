@@ -11,7 +11,7 @@ You can review the saved results without credentials. Each Markdown brief includ
 | Data Analyst, Bangalore (in) | No clarification needed | [Markdown](samples/clear_request.md) · [JSON](samples/clear_request.json) |
 | Engineer, Texas (us) | The agent asked for the engineering discipline and search area. The answers were Software Engineer and Austin. | [Markdown](samples/ambiguous_request.md) · [JSON](samples/ambiguous_request.json) |
 
-Both examples used a 30-day window and a target of 25 matches. Search results arrive in batches, so the final count can exceed the target. For both runs the search plan was approved with the resolved role as the title query. The Austin search includes nearby communities in Travis County. The samples retain the recorded clarification exchange and omit tracking parameters from Adzuna links. Listings and model responses change over time.
+Both examples used a 30-day window and a target of 25 matches. Search results arrive in batches, so the final count can exceed the target. For both runs the search plan was approved with the resolved role as the title query. The Austin search includes nearby communities in Travis County. The samples retain the recorded clarification exchange and omit tracking parameters from Adzuna links. The Austin summary was edited for clarity. Listings and model responses change over time.
 
 ## Set up locally
 
@@ -69,4 +69,4 @@ python -m pip install -e '.[dev]'
 python -m pytest -q
 ```
 
-The offline tests cover clarification, plan review, search failures, relevance, skill counts, salary thresholds, the snapshot and both export formats. GitHub Actions runs them on pushes and pull requests without live credentials.
+The offline tests cover clarification, plan review, search failures, relevance, skill counts, salary thresholds, the snapshot and both export formats. They run without live credentials.
